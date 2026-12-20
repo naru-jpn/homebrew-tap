@@ -10,7 +10,9 @@ class FormulaTest(unittest.TestCase):
         sums = "\n".join(f"{hashlib.sha256(n.encode()).hexdigest()}  {n}" for n in items)
         result = generate("0.1.0", sums, lambda url: url.split("/")[-1].encode())
         self.assertEqual(result.count("sha256 "), 4)
-        self.assertIn("v#{version}/rein_#{version}_darwin_arm64.tar.gz", result)
+        self.assertNotIn('  version "', result)
+        for name in items:
+            self.assertIn(f"/v0.1.0/{name}", result)
         with self.assertRaises(ValueError):
             generate("0.1.0", sums, lambda url: b"changed")
         with self.assertRaises(ValueError):

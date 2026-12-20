@@ -24,7 +24,6 @@ def generate(version, checksums, fetch):
         "class Rein < Formula",
         '  desc "Inspect and control iOS and Android apps"',
         '  homepage "https://github.com/naru-jpn/rein"',
-        f'  version "{version}"',
         '  license "MIT"',
     ]
     for system, block in (("darwin", "macos"), ("linux", "linux")):
@@ -39,7 +38,7 @@ def generate(version, checksums, fetch):
                 lines.append("")
             lines.extend([
                 f"    on_{cpu} do",
-                '      url "' + url.replace(version, "#{version}") + '"',
+                '      url "' + url + '"',
                 f'      sha256 "{expected}"',
                 "    end",
             ])
